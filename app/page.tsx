@@ -17,6 +17,7 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 import type { Mode } from "@/lib/prompts";
 import { MODE_LABELS, MODES } from "@/lib/prompts";
@@ -77,14 +78,17 @@ export default function Home() {
   return (
     <main className="flex-1 flex items-start justify-center px-6 py-16">
       <div className="w-full max-w-2xl space-y-6">
-        <div className="flex items-center gap-2">
-          <div className="flex size-9 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-            <Sparkles className="size-4" />
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <div className="flex size-9 items-center justify-center rounded-lg bg-primary text-primary-foreground">
+              <Sparkles className="size-4" />
+            </div>
+            <div>
+              <h1 className="text-xl font-semibold leading-none">TextoLimpo</h1>
+              <p className="text-sm text-muted-foreground">Revisão de texto com IA</p>
+            </div>
           </div>
-          <div>
-            <h1 className="text-xl font-semibold leading-none">TextoLimpo</h1>
-            <p className="text-sm text-muted-foreground">Revisão de texto com IA</p>
-          </div>
+          <ThemeToggle />
         </div>
 
         <Card>
