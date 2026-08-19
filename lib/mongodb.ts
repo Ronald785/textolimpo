@@ -27,3 +27,12 @@ export async function getDb(): Promise<Db> {
   const client = await clientPromise;
   return client.db(dbName);
 }
+
+// Only needed to let short-lived processes (test runs) exit cleanly.
+export async function closeDb(): Promise<void> {
+  if (!clientPromise) return;
+  const client = await clientPromise;
+  await client.close();
+  clientPromise = undefined;
+  globalThis._mongoClientPromise = undefined;
+}

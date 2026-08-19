@@ -14,7 +14,7 @@ function getSecretKey() {
   return new TextEncoder().encode(secret);
 }
 
-async function encryptSession(payload: SessionPayload) {
+export async function encryptSession(payload: SessionPayload) {
   return new SignJWT(payload)
     .setProtectedHeader({ alg: "HS256" })
     .setIssuedAt()
